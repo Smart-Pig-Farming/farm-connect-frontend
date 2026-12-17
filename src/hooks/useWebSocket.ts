@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback, useState } from "react";
 import { io, Socket } from "socket.io-client";
+import { SOCKET_URL } from "@/store/api/baseApi";
 
 // Event interfaces matching backend
 interface PostCreateData {
@@ -197,13 +198,7 @@ export const useWebSocket = (
   const { autoConnect = true, authToken, serverUrl: serverUrlOption } = options;
 
   // Resolve server URL from options, Vite env, or sensible defaults (no process.env in browser)
-  const resolvedServerUrl: string =
-    serverUrlOption ||
-    import.meta.env.VITE_WS_URL ||
-    import.meta.env.VITE_API_URL ||
-    import.meta.env.VITE_BACKEND_URL ||
-    (typeof window !== "undefined" ? window.location.origin : undefined) ||
-    "http://localhost:5000";
+  const resolvedServerUrl: string = serverUrlOption || SOCKET_URL;
 
   const [isConnected, setIsConnected] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<

@@ -498,11 +498,6 @@ export function RepliesSection({
   );
 
   // WebSocket setup: listen to reply:create when expanded
-  const serverUrl =
-    (import.meta as unknown as { env?: { VITE_API_URL?: string } }).env
-      ?.VITE_API_URL ||
-    (typeof window !== "undefined" ? window.location.origin : undefined) ||
-    "http://localhost:5000";
   interface ReplyVoteWsPayload {
     replyId: string;
     postId: string;
@@ -919,7 +914,7 @@ export function RepliesSection({
     ]
   );
 
-  const ws = useWebSocket(wsHandlers, { autoConnect: isExpanded, serverUrl });
+  const ws = useWebSocket(wsHandlers, { autoConnect: isExpanded });
 
   // Join/leave discussion room based on expansion
   const { isConnected, joinDiscussion, leaveDiscussion } = ws || {};

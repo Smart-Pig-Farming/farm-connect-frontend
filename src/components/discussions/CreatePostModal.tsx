@@ -21,6 +21,7 @@ import {
   useGetTagsQuery,
 } from "@/store/api/discussionsApi";
 import type { UploadMediaResponse } from "@/store/api/discussionsApi";
+import { API_BASE_URL } from "@/store/api/baseApi";
 
 interface CreatePostModalProps {
   isOpen: boolean;
@@ -413,7 +414,7 @@ export function CreatePostModal({
   ) => {
     return new Promise<UploadMediaResponse>((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.open("POST", `/api/discussions/posts/${postId}/media`);
+      xhr.open("POST", `${API_BASE_URL}/discussions/posts/${postId}/media`);
       xhr.withCredentials = true; // include cookies
 
       // CSRF header from cookie

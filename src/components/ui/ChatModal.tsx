@@ -12,6 +12,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { MessageText } from "./MessageText";
+import { API_BASE_URL } from "@/store/api/baseApi";
 
 interface ChatMessage {
   id: string;
@@ -70,7 +71,9 @@ export function ChatModal({
       if (pageContext) params.append("pageContext", pageContext);
       if (categories?.length) params.append("categories", categories.join(","));
 
-      const response = await fetch(`/api/chat/welcome?${params}`);
+      const response = await fetch(`${API_BASE_URL}/chat/welcome?${params}`, {
+        credentials: "include",
+      });
       const data = await response.json();
 
       if (data.success && data.message) {
@@ -162,7 +165,8 @@ export function ChatModal({
     setError(null);
 
     try {
-      const response = await fetch("/api/chat/message", {
+      const response = await fetch(`${API_BASE_URL}/chat/message`, {
+        credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

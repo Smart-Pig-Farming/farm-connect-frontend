@@ -1,6 +1,8 @@
 // Score & Leaderboard API client
 // Uses cookie-based auth; ensure your fetch calls include credentials when needed.
 
+import { API_BASE_URL } from "@/store/api/baseApi";
+
 export interface ApiLeaderboardEntry {
   rank: number;
   user_id: number;
@@ -28,7 +30,7 @@ function normalizePoints(raw: number): number {
 export async function fetchLeaderboard(
   period: "daily" | "weekly" | "monthly"
 ): Promise<ApiLeaderboardEntry[]> {
-  const res = await fetch(`/api/score/leaderboard?period=${period}`, {
+  const res = await fetch(`${API_BASE_URL}/score/leaderboard?period=${period}`, {
     credentials: "include",
   });
   if (!res.ok) throw new Error(`Leaderboard fetch failed (${res.status})`);
@@ -43,7 +45,7 @@ export async function fetchLeaderboard(
 }
 
 export async function fetchMyScore(): Promise<MyScoreResponse> {
-  const res = await fetch("/api/score/me", { credentials: "include" });
+  const res = await fetch(`${API_BASE_URL}/score/me`, { credentials: "include" });
   if (!res.ok) throw new Error("Failed to fetch my score");
   const json = await res.json();
   if (!json.success) throw new Error("Score response not successful");
@@ -51,7 +53,7 @@ export async function fetchMyScore(): Promise<MyScoreResponse> {
 }
 
 export async function promoteModerator(userId: number): Promise<boolean> {
-  const res = await fetch("/api/score/admin/promote-moderator", {
+  const res = await fetch(`${API_BASE_URL}/score/admin/promote-moderator`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
@@ -67,7 +69,7 @@ export async function adminAdjust(
   delta: number,
   reason?: string
 ): Promise<boolean> {
-  const res = await fetch("/api/score/admin/adjust", {
+  const res = await fetch(`${API_BASE_URL}/score/admin/adjust`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",

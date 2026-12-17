@@ -34,7 +34,29 @@ function computeApiBaseUrl(): string {
   return `${raw}/api`;
 }
 
-const resolvedBaseUrl = computeApiBaseUrl();
+// Exported for code that calls the API with fetch/XHR directly
+// instead of through RTK Query (e.g. `${API_BASE_URL}/score/me`).
+export const API_BASE_URL = computeApiBaseUrl();
+const resolvedBaseUrl = API_BASE_URL;
+
+// Socket.IO server origin (no path: Socket.IO treats a path as a namespace).
+// Uses VITE_WS_URL if set, otherwise the origin of the API URL above.
+function computeSocketUrl(): string {
+  const raw = (
+    import.meta as { env?: Record<string, string | undefined> }
+  )?.env?.VITE_WS_URL?.trim();
+  const base =
+    typeof window !== "undefined"
+      ? window.location.origin
+      : "http://localhost:5000";
+  try {
+    return new URL(raw || API_BASE_URL, base).origin;
+  } catch {
+    return base;
+  }
+}
+
+export const SOCKET_URL = computeSocketUrl();
 
 // Raw base query (cookie-based auth only)
 const rawBaseQuery = fetchBaseQuery({

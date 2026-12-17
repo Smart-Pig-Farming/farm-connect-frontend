@@ -1,6 +1,7 @@
 import { io, Socket } from "socket.io-client";
 import { store } from "@/store";
 import { discussionsApi } from "@/store/api/discussionsApi";
+import { SOCKET_URL } from "@/store/api/baseApi";
 import { toast } from "sonner";
 
 let socket: Socket | null = null;
@@ -8,11 +9,7 @@ let socket: Socket | null = null;
 export const initSocket = () => {
   if (socket) return socket;
 
-  // Backend Socket.IO server, e.g. https://api.example.com (no path).
-  // Falls back to the current origin when VITE_WS_URL isn't set.
-  const serverUrl = import.meta.env.VITE_WS_URL || window.location.origin;
-
-  socket = io(serverUrl, {
+  socket = io(SOCKET_URL, {
     path: "/socket.io",
     transports: ["websocket"],
     withCredentials: true,
