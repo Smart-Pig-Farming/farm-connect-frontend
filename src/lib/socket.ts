@@ -8,7 +8,11 @@ let socket: Socket | null = null;
 export const initSocket = () => {
   if (socket) return socket;
 
-  socket = io("/", {
+  // Backend Socket.IO server, e.g. https://api.example.com (no path).
+  // Falls back to the current origin when VITE_WS_URL isn't set.
+  const serverUrl = import.meta.env.VITE_WS_URL || window.location.origin;
+
+  socket = io(serverUrl, {
     path: "/socket.io",
     transports: ["websocket"],
     withCredentials: true,
