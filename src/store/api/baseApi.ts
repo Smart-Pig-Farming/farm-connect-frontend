@@ -13,11 +13,10 @@ import type {
 //  - If no env provided, prefer same-origin "/api" at runtime to avoid baking localhost in prod.
 //  - Support relative usage by setting VITE_API_URL="" (results in "/api").
 function computeApiBaseUrl(): string {
-  // Vite exposes env vars on import.meta.env at build time (typed as any in generated d.ts)
-  const rawFromImportMeta = (
-    import.meta as { env?: Record<string, string | undefined> }
-  )?.env?.VITE_API_URL;
-  let raw = rawFromImportMeta; // Use only import.meta.env for Vite
+  // Must be written exactly as `import.meta.env.VITE_API_URL`: Vite replaces
+  // that text with the value at build time. Casts or optional chaining
+  // (e.g. `import.meta?.env?.X`) are not replaced and end up undefined.
+  let raw: string | undefined = import.meta.env.VITE_API_URL;
   if (!raw) {
     // In production builds where env isn't set, default to same-origin.
     // This prevents bundling a hardcoded localhost URL into the dist.
@@ -42,9 +41,8 @@ const resolvedBaseUrl = API_BASE_URL;
 // Socket.IO server origin (no path: Socket.IO treats a path as a namespace).
 // Uses VITE_WS_URL if set, otherwise the origin of the API URL above.
 function computeSocketUrl(): string {
-  const raw = (
-    import.meta as { env?: Record<string, string | undefined> }
-  )?.env?.VITE_WS_URL?.trim();
+  // Written exactly as `import.meta.env.VITE_WS_URL` so Vite replaces it.
+  const raw = (import.meta.env.VITE_WS_URL as string | undefined)?.trim();
   const base =
     typeof window !== "undefined"
       ? window.location.origin
